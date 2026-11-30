@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#10161F">
+
+    <title>XPlay</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">X</div>
+            <span>Play</span>
+        </div>
+
+        <button class="avatar" onclick="openTab('profile')">
+            <span id="avatarLetter">U</span>
+        </button>
+    </header>
+
+
+    <main>
+
+        <!-- ГЛАВНАЯ -->
+
+        <section class="page active" id="home">
+
+            <div class="greeting">
+                <p class="muted" id="welcome">Добро пожаловать</p>
+                <h1>Твой XPlay</h1>
+            </div>
+
+            <div class="balance-card">
+
+                <div class="balance-top">
+                    <span>МОЙ БАЛАНС</span>
+                    <span class="star-label">⭐ STARS</span>
+                </div>
+
+                <div class="balance-number">
+                    <span id="balance">0</span>
+                    <span class="big-star">★</span>
+                </div>
+
+                <div class="balance-bottom">
+                    <span>Telegram Stars</span>
+                    <span class="balance-status">● Активен</span>
+                </div>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button class="action" onclick="openTab('shop')">
+                    <div class="action-icon blue">＋</div>
+                    <span>Магазин</span>
+                </button>
+
+                <button class="action" onclick="openTab('history')">
+                    <div class="action-icon gray">↗</div>
+                    <span>История</span>
+                </button>
+
+                <button class="action" onclick="openTab('profile')">
+                    <div class="action-icon gray">◎</div>
+                    <span>Профиль</span>
+                </button>
+
+            </div>
+
+
+            <div class="section-heading">
+                <h2>Популярное</h2>
+                <button onclick="openTab('shop')">Все →</button>
+            </div>
+
+
+            <div class="products">
+
+                <div class="product-card" onclick="openTab('shop')">
+                    <div class="product-icon purple">★</div>
+                    <div class="product-info">
+                        <h3>Telegram Stars</h3>
+                        <p>Звёзды Telegram</p>
+                    </div>
+                    <span class="product-arrow">›</span>
+                </div>
+
+                <div class="product-card" onclick="openTab('shop')">
+                    <div class="product-icon blue-icon">◈</div>
+                    <div class="product-info">
+                        <h3>Цифровые товары</h3>
+                        <p>Каталог предложений</p>
+                    </div>
+                    <span class="product-arrow">›</span>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <h2>Последние операции</h2>
+                <button onclick="openTab('history')">Все →</button>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-icon">↗</div>
+                <p>Пока нет операций</p>
+                <span>Здесь появится история твоих покупок</span>
+            </div>
+
+        </section>
+
+
+        <!-- МАГАЗИН -->
+
+        <section class="page" id="shop">
+
+            <div class="page-title">
+                <p class="muted">XPLAY MARKET</p>
+                <h1>Магазин</h1>
+            </div>
+
+            <div class="search">
+                <span>⌕</span>
+                <input type="text" placeholder="Поиск товаров..." id="searchInput">
+            </div>
+
+            <div class="category-list">
+                <button class="category active">Все</button>
+                <button class="category">Stars</button>
+                <button class="category">Цифровые товары</button>
+            </div>
+
+            <div class="shop-grid">
+
+                <div class="shop-card">
+                    <div class="shop-product-icon purple">★</div>
+                    <h3>Telegram Stars</h3>
+                    <p>Пополнение звёзд</p>
+                    <button class="buy-button" onclick="showMessage('Покупка Stars будет подключена через Telegram Payments')">
+                        Подробнее
+                    </button>
+                </div>
+
+                <div class="shop-card">
+                    <div class="shop-product-icon blue-icon">◈</div>
+                    <h3>Цифровые товары</h3>
+                    <p>Различные предложения</p>
+                    <button class="buy-button" onclick="showMessage('Каталог скоро появится')">
+                        Подробнее
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ИСТОРИЯ -->
+
+        <section class="page" id="history">
+
+            <div class="page-title">
+                <p class="muted">АКТИВНОСТЬ</p>
+                <h1>История</h1>
+            </div>
+
+            <div class="empty-state history-empty">
+                <div class="empty-icon">↗</div>
+                <p>Нет операций</p>
+                <span>Твои покупки и пополнения будут отображаться здесь</span>
+            </div>
+
+        </section>
+
+
+        <!-- ПРОФИЛЬ -->
+
+        <section class="page" id="profile">
+
+            <div class="page-title">
+                <p class="muted">ЛИЧНЫЙ КАБИНЕТ</p>
+                <h1>Профиль</h1>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+                <h2 id="profileName">Пользователь</h2>
+                <p id="profileUsername">@username</p>
+
+                <div class="profile-id">
+                    <span>Telegram ID</span>
+                    <strong id="telegramId">Не определён</strong>
+                </div>
+
+            </div>
+
+            <div class="settings-list">
+
+                <button onclick="showMessage('Поддержка скоро будет подключена')">
+                    <span>◉</span>
+                    <div>
+                        <strong>Поддержка</strong>
+                        <p>Помощь и вопросы</p>
+                    </div>
+                    <b>›</b>
+                </button>
+
+                <button onclick="showMessage('История операций')">
+                    <span>↗</span>
+                    <div>
+                        <strong>Мои операции</strong>
+                        <p>История покупок</p>
+                    </div>
+                    <b>›</b>
+                </button>
+
+                <button onclick="showMessage('XPlay v2.0')">
+                    <span>ⓘ</span>
+                    <div>
+                        <strong>О приложении</strong>
+                        <p>Информация о XPlay</p>
+                    </div>
+                    <b>›</b>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" onclick="openTab('home', this)">
+            <span>⌂</span>
+            <small>Главная</small>
+        </button>
+
+        <button class="nav-item" onclick="openTab('shop', this)">
+            <span>▦</span>
+            <small>Магазин</small>
+        </button>
+
+        <button class="nav-item" onclick="openTab('history', this)">
+            <span>↗</span>
+            <small>История</small>
+        </button>
+
+        <button class="nav-item" onclick="openTab('profile', this)">
+            <span>◎</span>
+            <small>Профиль</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
