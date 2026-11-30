@@ -2,8 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta name="theme-color" content="#10161F">
 
     <title>XPlay</title>
@@ -12,273 +11,599 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<!-- SVG ICONS -->
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+    <symbol id="home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
+    </symbol>
+
+    <symbol id="store" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="2"/>
+        <rect x="14" y="3" width="7" height="7" rx="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="2"/>
+        <rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+
+    <symbol id="crown" viewBox="0 0 24 24">
+        <path d="m2 7 5 4 5-7 5 7 5-4-2 12H4L2 7Z"/>
+        <path d="M4 22h16"/>
+    </symbol>
+
+    <symbol id="history" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+        <path d="M12 7v5l4 2"/>
+    </symbol>
+
+    <symbol id="user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+    </symbol>
+
+    <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+    </symbol>
+
+    <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 5l7 7-7 7"/>
+    </symbol>
+
+    <symbol id="star" viewBox="0 0 24 24">
+        <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+    </symbol>
+
+    <symbol id="gift" viewBox="0 0 24 24">
+        <rect x="3" y="9" width="18" height="12" rx="2"/>
+        <path d="M12 9v12M3 13h18M12 9H7a2 2 0 1 1 2-2c0 2 3 2 3 2Zm0 0h5a2 2 0 1 0-2-2c0 2-3 2-3 2Z"/>
+    </symbol>
+
+    <symbol id="shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+        <path d="m9 12 2 2 4-4"/>
+    </symbol>
+
+    <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+    </symbol>
+
+    <symbol id="settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.9.2 1.7 1.7 0 0 0-.8 1.5v.2H9v-.2a1.7 1.7 0 0 0-.8-1.5 1.7 1.7 0 0 0-1.9-.2l-.2.1-1.7-2.9.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-.8H3v-3.4h.3a1.7 1.7 0 0 0 1.5-.8 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.7-2.9.2.1a1.7 1.7 0 0 0 1.9-.2A1.7 1.7 0 0 0 9 3.5v-.2h6v.2a1.7 1.7 0 0 0 .8 1.5 1.7 1.7 0 0 0 1.9.2l.2-.1 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5.8h.3v3.4h-.3a1.7 1.7 0 0 0-1.3.8Z"/>
+    </symbol>
+
+    <symbol id="headphones" viewBox="0 0 24 24">
+        <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+        <rect x="3" y="13" width="4" height="7" rx="2"/>
+        <rect x="17" y="13" width="4" height="7" rx="2"/>
+    </symbol>
+
+    <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"/>
+    </symbol>
+
+</svg>
+
+
 <div class="app">
 
-    <header class="header">
+    <!-- HEADER -->
+
+    <header class="topbar">
+
         <div class="brand">
-            <div class="brand-icon">X</div>
-            <span>Play</span>
+            <div class="brand-logo">X</div>
+            <span>Play<span class="brand-dot">.</span></span>
         </div>
 
-        <button class="avatar" onclick="openTab('profile')">
-            <span id="avatarLetter">U</span>
+        <button class="header-avatar" onclick="navigate('profile')">
+            <img id="headerAvatar" hidden>
+            <span id="headerLetter">U</span>
         </button>
+
     </header>
 
 
     <main>
 
-        <!-- ГЛАВНАЯ -->
+        <!-- HOME -->
 
         <section class="page active" id="home">
 
-            <div class="greeting">
-                <p class="muted" id="welcome">Добро пожаловать</p>
-                <h1>Твой XPlay</h1>
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">ВАШ ЦИФРОВОЙ ПРОСТРАНСТВО</p>
+                    <h1>Главная</h1>
+                </div>
+
+                <div class="online-badge">
+                    <span></span> ONLINE
+                </div>
             </div>
+
+
+            <!-- BALANCE -->
 
             <div class="balance-card">
 
-                <div class="balance-top">
-                    <span>МОЙ БАЛАНС</span>
-                    <span class="star-label">⭐ STARS</span>
+                <div class="balance-decoration"></div>
+
+                <div class="balance-header">
+                    <span>ОБЩИЙ БАЛАНС</span>
+
+                    <div class="stars-label">
+                        <span class="star-symbol">★</span>
+                        STARS
+                    </div>
                 </div>
 
-                <div class="balance-number">
-                    <span id="balance">0</span>
-                    <span class="big-star">★</span>
+                <div class="balance-main">
+                    <strong id="balance">0</strong>
+                    <span>⭐</span>
                 </div>
 
-                <div class="balance-bottom">
-                    <span>Telegram Stars</span>
-                    <span class="balance-status">● Активен</span>
+                <div class="balance-footer">
+                    <span>Ваш баланс XPlay</span>
+                    <span class="balance-tag">Активный счёт</span>
+                </div>
+
+                <div class="balance-actions">
+                    <button onclick="showToast('Пополнение будет подключено')">
+                        <svg><use href="#plus"/></svg>
+                        Пополнить
+                    </button>
+
+                    <button onclick="navigate('history')">
+                        <svg><use href="#history"/></svg>
+                        История
+                    </button>
                 </div>
 
             </div>
 
 
-            <div class="actions">
+            <!-- QUICK MENU -->
 
-                <button class="action" onclick="openTab('shop')">
-                    <div class="action-icon blue">＋</div>
+            <div class="quick-menu">
+
+                <button onclick="navigate('store')">
+                    <div class="quick-icon blue">
+                        <svg><use href="#store"/></svg>
+                    </div>
                     <span>Магазин</span>
                 </button>
 
-                <button class="action" onclick="openTab('history')">
-                    <div class="action-icon gray">↗</div>
-                    <span>История</span>
-                </button>
-
-                <button class="action" onclick="openTab('profile')">
-                    <div class="action-icon gray">◎</div>
-                    <span>Профиль</span>
-                </button>
-
-            </div>
-
-
-            <div class="section-heading">
-                <h2>Популярное</h2>
-                <button onclick="openTab('shop')">Все →</button>
-            </div>
-
-
-            <div class="products">
-
-                <div class="product-card" onclick="openTab('shop')">
-                    <div class="product-icon purple">★</div>
-                    <div class="product-info">
-                        <h3>Telegram Stars</h3>
-                        <p>Звёзды Telegram</p>
+                <button onclick="navigate('vip')">
+                    <div class="quick-icon gold">
+                        <svg><use href="#crown"/></svg>
                     </div>
-                    <span class="product-arrow">›</span>
+                    <span>VIP-клуб</span>
+                </button>
+
+                <button onclick="showToast('Раздел бонусов скоро появится')">
+                    <div class="quick-icon purple">
+                        <svg><use href="#gift"/></svg>
+                    </div>
+                    <span>Бонусы</span>
+                </button>
+
+                <button onclick="showToast('Поддержка скоро будет подключена')">
+                    <div class="quick-icon gray">
+                        <svg><use href="#headphones"/></svg>
+                    </div>
+                    <span>Помощь</span>
+                </button>
+
+            </div>
+
+
+            <!-- VIP BANNER -->
+
+            <div class="section-title">
+                <h2>Привилегии</h2>
+                <button onclick="navigate('vip')">Все уровни <svg><use href="#arrow"/></svg></button>
+            </div>
+
+            <div class="vip-banner" onclick="navigate('vip')">
+
+                <div class="vip-content">
+                    <div class="vip-label">
+                        <svg><use href="#crown"/></svg>
+                        XPLAY VIP CLUB
+                    </div>
+
+                    <h2>Больше возможностей.<br>Больше привилегий.</h2>
+
+                    <p>Открой эксклюзивные преимущества XPlay.</p>
+
+                    <button>
+                        Узнать больше
+                        <svg><use href="#arrow"/></svg>
+                    </button>
                 </div>
 
-                <div class="product-card" onclick="openTab('shop')">
-                    <div class="product-icon blue-icon">◈</div>
-                    <div class="product-info">
+                <div class="vip-emblem">
+                    <svg><use href="#crown"/></svg>
+                </div>
+
+            </div>
+
+
+            <!-- POPULAR -->
+
+            <div class="section-title">
+                <h2>Популярные товары</h2>
+                <button onclick="navigate('store')">Каталог <svg><use href="#arrow"/></svg></button>
+            </div>
+
+
+            <div class="featured-products">
+
+                <div class="featured-card" onclick="navigate('store')">
+                    <div class="featured-icon stars-product">★</div>
+                    <div>
+                        <span class="product-category">TELEGRAM</span>
+                        <h3>Telegram Stars</h3>
+                        <p>Цифровые звёзды</p>
+                    </div>
+                    <svg class="product-chevron"><use href="#chevron"/></svg>
+                </div>
+
+                <div class="featured-card" onclick="navigate('store')">
+                    <div class="featured-icon digital-product">◈</div>
+                    <div>
+                        <span class="product-category">DIGITAL</span>
                         <h3>Цифровые товары</h3>
                         <p>Каталог предложений</p>
                     </div>
-                    <span class="product-arrow">›</span>
+                    <svg class="product-chevron"><use href="#chevron"/></svg>
                 </div>
 
             </div>
 
 
-            <div class="section-heading">
-                <h2>Последние операции</h2>
-                <button onclick="openTab('history')">Все →</button>
+            <div class="section-title">
+                <h2>Последняя активность</h2>
+                <button onclick="navigate('history')">Все <svg><use href="#arrow"/></svg></button>
             </div>
 
-            <div class="empty-state">
-                <div class="empty-icon">↗</div>
-                <p>Пока нет операций</p>
-                <span>Здесь появится история твоих покупок</span>
+            <div class="empty-box">
+                <div class="empty-icon">
+                    <svg><use href="#history"/></svg>
+                </div>
+                <h3>Здесь пока пусто</h3>
+                <p>История ваших операций появится здесь.</p>
             </div>
 
         </section>
 
 
-        <!-- МАГАЗИН -->
+        <!-- STORE -->
 
-        <section class="page" id="shop">
+        <section class="page" id="store">
 
-            <div class="page-title">
-                <p class="muted">XPLAY MARKET</p>
+            <div class="page-heading">
+                <p class="eyebrow">XPLAY MARKETPLACE</p>
                 <h1>Магазин</h1>
+                <p>Всё необходимое в одном месте.</p>
             </div>
 
-            <div class="search">
-                <span>⌕</span>
-                <input type="text" placeholder="Поиск товаров..." id="searchInput">
+            <div class="search-box">
+                <svg><use href="#search"/></svg>
+                <input id="productSearch" placeholder="Поиск товаров...">
             </div>
 
-            <div class="category-list">
-                <button class="category active">Все</button>
-                <button class="category">Stars</button>
-                <button class="category">Цифровые товары</button>
+            <div class="category-tabs">
+                <button class="category active" data-category="all">Все</button>
+                <button class="category" data-category="stars">Stars</button>
+                <button class="category" data-category="digital">Digital</button>
             </div>
 
-            <div class="shop-grid">
+            <div class="store-grid">
 
-                <div class="shop-card">
-                    <div class="shop-product-icon purple">★</div>
-                    <h3>Telegram Stars</h3>
-                    <p>Пополнение звёзд</p>
-                    <button class="buy-button" onclick="showMessage('Покупка Stars будет подключена через Telegram Payments')">
-                        Подробнее
+                <div class="store-card" data-type="stars">
+                    <div class="store-card-top">
+                        <div class="store-icon stars-product">★</div>
+                        <span class="new-label">POPULAR</span>
+                    </div>
+
+                    <div class="store-card-info">
+                        <h3>Telegram Stars</h3>
+                        <p>Пополнение звёзд Telegram.</p>
+                    </div>
+
+                    <button onclick="showToast('Каталог Stars скоро будет подключён')">
+                        Перейти <svg><use href="#arrow"/></svg>
                     </button>
                 </div>
 
-                <div class="shop-card">
-                    <div class="shop-product-icon blue-icon">◈</div>
-                    <h3>Цифровые товары</h3>
-                    <p>Различные предложения</p>
-                    <button class="buy-button" onclick="showMessage('Каталог скоро появится')">
-                        Подробнее
+
+                <div class="store-card" data-type="digital">
+                    <div class="store-card-top">
+                        <div class="store-icon digital-product">◈</div>
+                        <span class="new-label blue-label">DIGITAL</span>
+                    </div>
+
+                    <div class="store-card-info">
+                        <h3>Digital товары</h3>
+                        <p>Цифровые предложения XPlay.</p>
+                    </div>
+
+                    <button onclick="showToast('Каталог скоро будет подключён')">
+                        Перейти <svg><use href="#arrow"/></svg>
                     </button>
                 </div>
 
+            </div>
+
+            <div class="store-note">
+                <svg><use href="#shield"/></svg>
+                <span>Покупки будут доступны после подключения платёжной системы.</span>
             </div>
 
         </section>
 
 
-        <!-- ИСТОРИЯ -->
+        <!-- VIP -->
+
+        <section class="page" id="vip">
+
+            <div class="page-heading">
+                <p class="eyebrow">EXCLUSIVE MEMBERSHIP</p>
+                <h1>VIP Club</h1>
+                <p>Особый статус. Особые возможности.</p>
+            </div>
+
+            <div class="vip-main-card">
+
+                <div class="vip-main-top">
+                    <span>XPLAY MEMBERSHIP</span>
+                    <svg><use href="#crown"/></svg>
+                </div>
+
+                <div class="vip-main-center">
+                    <span>YOUR STATUS</span>
+                    <h2>MEMBER</h2>
+                    <p>Добро пожаловать в XPlay</p>
+                </div>
+
+                <div class="vip-main-bottom">
+                    <span>VIP PROGRAM</span>
+                    <span>2026</span>
+                </div>
+
+            </div>
+
+            <div class="section-title">
+                <h2>Уровни клуба</h2>
+            </div>
+
+            <div class="vip-levels">
+
+                <div class="level-card level-1">
+                    <div class="level-icon">Ⅰ</div>
+                    <div class="level-info">
+                        <h3>VIP Bronze</h3>
+                        <p>Начальный уровень</p>
+                    </div>
+                    <span class="level-status">01</span>
+                </div>
+
+                <div class="level-card level-2">
+                    <div class="level-icon">Ⅱ</div>
+                    <div class="level-info">
+                        <h3>VIP Silver</h3>
+                        <p>Расширенные возможности</p>
+                    </div>
+                    <span class="level-status">02</span>
+                </div>
+
+                <div class="level-card level-3">
+                    <div class="level-icon">Ⅲ</div>
+                    <div class="level-info">
+                        <h3>VIP Gold</h3>
+                        <p>Особые привилегии</p>
+                    </div>
+                    <span class="level-status">03</span>
+                </div>
+
+                <div class="level-card level-4">
+                    <div class="level-icon">Ⅳ</div>
+                    <div class="level-info">
+                        <h3>VIP Platinum</h3>
+                        <p>Премиальный статус</p>
+                    </div>
+                    <span class="level-status">04</span>
+                </div>
+
+                <div class="level-card level-5">
+                    <div class="level-icon">Ⅴ</div>
+                    <div class="level-info">
+                        <h3>VIP Diamond</h3>
+                        <p>Высший уровень клуба</p>
+                    </div>
+                    <span class="level-status">05</span>
+                </div>
+
+            </div>
+
+            <div class="vip-information">
+                <svg><use href="#shield"/></svg>
+                <div>
+                    <h3>Система привилегий</h3>
+                    <p>Условия получения статусов, бонусы и преимущества будут настроены отдельно.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
 
         <section class="page" id="history">
 
-            <div class="page-title">
-                <p class="muted">АКТИВНОСТЬ</p>
+            <div class="page-heading">
+                <p class="eyebrow">ACCOUNT ACTIVITY</p>
                 <h1>История</h1>
+                <p>Все операции вашего аккаунта.</p>
             </div>
 
-            <div class="empty-state history-empty">
-                <div class="empty-icon">↗</div>
-                <p>Нет операций</p>
-                <span>Твои покупки и пополнения будут отображаться здесь</span>
+            <div class="history-filters">
+                <button class="active">Все</button>
+                <button>Пополнения</button>
+                <button>Покупки</button>
+            </div>
+
+            <div class="empty-box history-empty">
+                <div class="empty-icon">
+                    <svg><use href="#history"/></svg>
+                </div>
+                <h3>Нет операций</h3>
+                <p>Здесь будут отображаться ваши покупки и пополнения.</p>
             </div>
 
         </section>
 
 
-        <!-- ПРОФИЛЬ -->
+        <!-- PROFILE -->
 
         <section class="page" id="profile">
 
-            <div class="page-title">
-                <p class="muted">ЛИЧНЫЙ КАБИНЕТ</p>
+            <div class="page-heading">
+                <p class="eyebrow">PERSONAL ACCOUNT</p>
                 <h1>Профиль</h1>
             </div>
 
-            <div class="profile-card">
+            <div class="profile-main">
 
-                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div class="profile-avatar">
+                    <img id="profilePhoto" hidden>
+                    <span id="profileLetter">U</span>
+                </div>
 
                 <h2 id="profileName">Пользователь</h2>
                 <p id="profileUsername">@username</p>
 
-                <div class="profile-id">
-                    <span>Telegram ID</span>
-                    <strong id="telegramId">Не определён</strong>
+                <div class="profile-badge">
+                    <svg><use href="#shield"/></svg>
+                    XPLAY MEMBER
                 </div>
 
             </div>
 
-            <div class="settings-list">
 
-                <button onclick="showMessage('Поддержка скоро будет подключена')">
-                    <span>◉</span>
-                    <div>
+            <div class="profile-info-card">
+
+                <div class="profile-info-row">
+                    <span>Telegram ID</span>
+                    <strong id="telegramId">Не определён</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Баланс</span>
+                    <strong>0 ⭐</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Статус</span>
+                    <strong>Member</strong>
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                <h2>Настройки</h2>
+            </div>
+
+            <div class="profile-menu">
+
+                <button onclick="showToast('Поддержка скоро будет подключена')">
+                    <div class="menu-icon">
+                        <svg><use href="#headphones"/></svg>
+                    </div>
+                    <div class="menu-text">
                         <strong>Поддержка</strong>
-                        <p>Помощь и вопросы</p>
+                        <span>Связаться с нами</span>
                     </div>
-                    <b>›</b>
+                    <svg class="menu-arrow"><use href="#chevron"/></svg>
                 </button>
 
-                <button onclick="showMessage('История операций')">
-                    <span>↗</span>
-                    <div>
-                        <strong>Мои операции</strong>
-                        <p>История покупок</p>
+                <button onclick="showToast('Настройки скоро появятся')">
+                    <div class="menu-icon">
+                        <svg><use href="#settings"/></svg>
                     </div>
-                    <b>›</b>
+                    <div class="menu-text">
+                        <strong>Настройки</strong>
+                        <span>Параметры приложения</span>
+                    </div>
+                    <svg class="menu-arrow"><use href="#chevron"/></svg>
                 </button>
 
-                <button onclick="showMessage('XPlay v2.0')">
-                    <span>ⓘ</span>
-                    <div>
+                <button onclick="showToast('XPlay v2.0')">
+                    <div class="menu-icon">
+                        <svg><use href="#shield"/></svg>
+                    </div>
+                    <div class="menu-text">
                         <strong>О приложении</strong>
-                        <p>Информация о XPlay</p>
+                        <span>Информация о XPlay</span>
                     </div>
-                    <b>›</b>
+                    <svg class="menu-arrow"><use href="#chevron"/></svg>
                 </button>
 
             </div>
+
+            <div class="version">XPLAY MINI APP · VERSION 2.0</div>
 
         </section>
 
     </main>
 
 
-    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+    <!-- BOTTOM NAVIGATION -->
 
     <nav class="bottom-nav">
 
-        <button class="nav-item active" onclick="openTab('home', this)">
-            <span>⌂</span>
-            <small>Главная</small>
+        <button class="nav-item active" data-page="home" onclick="navigate('home')">
+            <svg><use href="#home"/></svg>
+            <span>Главная</span>
         </button>
 
-        <button class="nav-item" onclick="openTab('shop', this)">
-            <span>▦</span>
-            <small>Магазин</small>
+        <button class="nav-item" data-page="store" onclick="navigate('store')">
+            <svg><use href="#store"/></svg>
+            <span>Магазин</span>
         </button>
 
-        <button class="nav-item" onclick="openTab('history', this)">
-            <span>↗</span>
-            <small>История</small>
+        <button class="nav-item" data-page="vip" onclick="navigate('vip')">
+            <svg><use href="#crown"/></svg>
+            <span>VIP</span>
         </button>
 
-        <button class="nav-item" onclick="openTab('profile', this)">
-            <span>◎</span>
-            <small>Профиль</small>
+        <button class="nav-item" data-page="history" onclick="navigate('history')">
+            <svg><use href="#history"/></svg>
+            <span>История</span>
+        </button>
+
+        <button class="nav-item" data-page="profile" onclick="navigate('profile')">
+            <svg><use href="#user"/></svg>
+            <span>Профиль</span>
         </button>
 
     </nav>
 
 </div>
 
-<div id="toast" class="toast"></div>
+
+<div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
 
