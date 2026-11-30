@@ -1,611 +1,1246 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <meta name="theme-color" content="#10161F">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#090910">
+<title>XPlay — Cloud Gaming</title>
 
-    <title>XPlay</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+:root {
+    --bg: #090910;
+    --panel: #11111b;
+    --panel2: #171725;
+    --border: rgba(255,255,255,.07);
+    --purple: #9471ff;
+    --purple2: #7048e8;
+    --text: #f5f3ff;
+    --muted: #77768d;
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
 
-    <link rel="stylesheet" href="style.css">
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+.app {
+    max-width: 480px;
+    margin: auto;
+    min-height: 100vh;
+    padding-bottom: 105px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 21px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(145deg,#a58aff,#6338dc);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 5px 25px #8155ff44;
+}
+
+.logo-icon svg {
+    width: 22px;
+    fill: white;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo-text span {
+    color: var(--purple);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.icon-button {
+    width: 41px;
+    height: 41px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: #aaa5bd;
+}
+
+.icon-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* SECTIONS */
+
+.page {
+    display: none;
+    padding: 5px 20px 20px;
+    animation: appear .25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(7px)}
+    to {opacity:1; transform:translateY(0)}
+}
+
+.eyebrow {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.title {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin-top: 7px;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    margin-top: 23px;
+    min-height: 220px;
+    border-radius: 23px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 30%,#8053d8 0%,transparent 42%),
+        linear-gradient(125deg,#21163b,#171326 55%,#11101b);
+    border: 1px solid #a68aff20;
+    padding: 24px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid #ffffff12;
+    border-radius: 50%;
+    right: -40px;
+    top: 20px;
+    box-shadow: 0 0 0 20px #ffffff05,0 0 0 40px #ffffff03;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff12;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #d7caff;
+}
+
+.hero h1 {
+    font-size: 31px;
+    font-weight: 900;
+    line-height: 1.08;
+    margin-top: 20px;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    color: #b69cff;
+}
+
+.hero p {
+    color: #b4a9cc;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(110deg,#a58aff,#754be5);
+    color: white;
+    padding: 12px 17px;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 18px;
+    box-shadow: 0 6px 22px #865cff40;
+}
+
+.primary-btn svg {
+    width: 15px;
+}
+
+/* BALANCE */
+
+.balance-card {
+    margin-top: 17px;
+    padding: 19px;
+    background: linear-gradient(125deg,#191727,#12121c);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+}
+
+.balance-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.balance-name {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.star-icon {
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #a68aff17;
+    color: #c1a8ff;
+    font-size: 18px;
+}
+
+.balance-value {
+    font-size: 28px;
+    font-weight: 900;
+    margin-top: 12px;
+    letter-spacing: -1px;
+}
+
+.balance-value small {
+    color: #a58aff;
+    font-size: 15px;
+}
+
+.balance-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    border-top: 1px solid var(--border);
+    padding-top: 13px;
+}
+
+.balance-bottom span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.add-btn {
+    background: #9270ff20;
+    color: #bba7ff;
+    border: 1px solid #9270ff30;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* SECTION HEADER */
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 27px;
+    margin-bottom: 14px;
+}
+
+.section-head h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.section-head button {
+    background: none;
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* GAME CARD */
+
+.game-card {
+    background: linear-gradient(120deg,#171522,#11111b);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.game-cover {
+    width: 83px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background:
+        linear-gradient(180deg,transparent,#0b0918),
+        radial-gradient(circle at 50% 30%,#a27aff,#28204d 65%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-cover svg {
+    width: 37px;
+    color: #fff;
+    opacity: .9;
+}
+
+.game-info {
+    flex: 1;
+}
+
+.game-tag {
+    font-size: 8px;
+    color: #b99fff;
+    background: #9270ff20;
+    border-radius: 5px;
+    padding: 5px 7px;
+    display: inline-block;
+    font-weight: 800;
+}
+
+.game-info h3 {
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+.game-info p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.game-info button {
+    background: #9270ff;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* ADVANTAGES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.feature {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px 9px;
+}
+
+.feature svg {
+    width: 20px;
+    color: var(--purple);
+}
+
+.feature h4 {
+    font-size: 10px;
+    margin-top: 11px;
+}
+
+.feature p {
+    font-size: 8px;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+/* TARIFFS */
+
+.tariff {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 17px;
+    margin-top: 11px;
+    position: relative;
+}
+
+.tariff.popular {
+    border-color: #9270ff65;
+    background: linear-gradient(120deg,#1b172b,#12121c);
+}
+
+.popular-label {
+    position: absolute;
+    top: -9px;
+    right: 15px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 8px;
+    background: #9270ff;
+    font-weight: 800;
+}
+
+.tariff-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tariff h3 {
+    font-size: 16px;
+}
+
+.tariff-time {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.tariff-price {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.tariff-price small {
+    font-size: 10px;
+    color: #b49bff;
+}
+
+.tariff-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 13px;
+}
+
+.tariff-bottom span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.buy-btn {
+    background: #9270ff;
+    color: white;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* VIP */
+
+.vip-banner {
+    margin-top: 22px;
+    border-radius: 21px;
+    padding: 22px;
+    background:
+        radial-gradient(circle at 90% 10%,#a47bff55,transparent 45%),
+        linear-gradient(130deg,#30234c,#171326);
+    border: 1px solid #b397ff30;
+}
+
+.vip-crown {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #ffffff14;
+    color: #e2caff;
+}
+
+.vip-crown svg {
+    width: 25px;
+}
+
+.vip-banner h2 {
+    font-size: 24px;
+    margin-top: 18px;
+    font-weight: 900;
+}
+
+.vip-banner p {
+    color: #c3b4df;
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.vip-levels {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.vip-level {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.level-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 19px;
+    background: #ffffff0b;
+}
+
+.level-info {
+    flex: 1;
+}
+
+.level-info h3 {
+    font-size: 12px;
+}
+
+.level-info p {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.level-status {
+    font-size: 9px;
+    color: var(--purple);
+    font-weight: 800;
+}
+
+.progress-box {
+    margin-top: 20px;
+    background: var(--panel);
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+}
+
+.progress-top span:last-child {
+    color: var(--purple);
+}
+
+.progress-track {
+    height: 6px;
+    background: #292637;
+    border-radius: 10px;
+    margin-top: 13px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#7550df,#c0aaff);
+    border-radius: 10px;
+}
+
+/* PROFILE */
+
+.profile-card {
+    margin-top: 23px;
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    text-align: center;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 23px;
+    margin: auto;
+    background: linear-gradient(135deg,#a58aff,#5633b9);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: 0 7px 25px #8055ff35;
+}
+
+.profile-card h2 {
+    margin-top: 13px;
+    font-size: 17px;
+}
+
+.profile-card p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.stat {
+    background: var(--panel2);
+    border-radius: 12px;
+    padding: 15px 8px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 18px;
+}
+
+.stat span {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 5px;
+    display: block;
+}
+
+.menu-list {
+    margin-top: 17px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    color: white;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+}
+
+.menu-item:last-child {
+    border: none;
+}
+
+.menu-item svg {
+    width: 19px;
+    color: var(--purple);
+}
+
+.menu-item span {
+    flex: 1;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.menu-item .arrow {
+    color: var(--muted);
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: 77px;
+    background: rgba(13,13,22,.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    padding: 9px 8px 12px;
+    z-index: 20;
+}
+
+.nav-item {
+    background: none;
+    color: #68677b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: .2s;
+}
+
+.nav-item svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+}
+
+.nav-item span {
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.nav-item.active {
+    color: #ad92ff;
+}
+
+.nav-item.active svg {
+    filter: drop-shadow(0 0 7px #9270ff80);
+}
+
+/* NOTIFICATION */
+
+.toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translate(-50%,-100px);
+    background: #242135;
+    border: 1px solid #9270ff55;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: 11px;
+    z-index: 100;
+    transition: .3s;
+    width: max-content;
+    max-width: 90%;
+}
+
+.toast.show {
+    transform: translate(-50%,0);
+}
+
+.empty-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 20px 0;
+}
+
+</style>
 </head>
 
 <body>
 
-<!-- SVG ICONS -->
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-
-    <symbol id="home" viewBox="0 0 24 24">
-        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
-    </symbol>
-
-    <symbol id="store" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="7" height="7" rx="2"/>
-        <rect x="14" y="3" width="7" height="7" rx="2"/>
-        <rect x="3" y="14" width="7" height="7" rx="2"/>
-        <rect x="14" y="14" width="7" height="7" rx="2"/>
-    </symbol>
-
-    <symbol id="crown" viewBox="0 0 24 24">
-        <path d="m2 7 5 4 5-7 5 7 5-4-2 12H4L2 7Z"/>
-        <path d="M4 22h16"/>
-    </symbol>
-
-    <symbol id="history" viewBox="0 0 24 24">
-        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-        <path d="M3 3v5h5"/>
-        <path d="M12 7v5l4 2"/>
-    </symbol>
-
-    <symbol id="user" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M4 21a8 8 0 0 1 16 0"/>
-    </symbol>
-
-    <symbol id="plus" viewBox="0 0 24 24">
-        <path d="M12 5v14M5 12h14"/>
-    </symbol>
-
-    <symbol id="arrow" viewBox="0 0 24 24">
-        <path d="M5 12h14M13 5l7 7-7 7"/>
-    </symbol>
-
-    <symbol id="star" viewBox="0 0 24 24">
-        <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
-    </symbol>
-
-    <symbol id="gift" viewBox="0 0 24 24">
-        <rect x="3" y="9" width="18" height="12" rx="2"/>
-        <path d="M12 9v12M3 13h18M12 9H7a2 2 0 1 1 2-2c0 2 3 2 3 2Zm0 0h5a2 2 0 1 0-2-2c0 2-3 2-3 2Z"/>
-    </symbol>
-
-    <symbol id="shield" viewBox="0 0 24 24">
-        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
-        <path d="m9 12 2 2 4-4"/>
-    </symbol>
-
-    <symbol id="search" viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="7"/>
-        <path d="m16 16 5 5"/>
-    </symbol>
-
-    <symbol id="settings" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.9.2 1.7 1.7 0 0 0-.8 1.5v.2H9v-.2a1.7 1.7 0 0 0-.8-1.5 1.7 1.7 0 0 0-1.9-.2l-.2.1-1.7-2.9.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-.8H3v-3.4h.3a1.7 1.7 0 0 0 1.5-.8 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.7-2.9.2.1a1.7 1.7 0 0 0 1.9-.2A1.7 1.7 0 0 0 9 3.5v-.2h6v.2a1.7 1.7 0 0 0 .8 1.5 1.7 1.7 0 0 0 1.9.2l.2-.1 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5.8h.3v3.4h-.3a1.7 1.7 0 0 0-1.3.8Z"/>
-    </symbol>
-
-    <symbol id="headphones" viewBox="0 0 24 24">
-        <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
-        <rect x="3" y="13" width="4" height="7" rx="2"/>
-        <rect x="17" y="13" width="4" height="7" rx="2"/>
-    </symbol>
-
-    <symbol id="chevron" viewBox="0 0 24 24">
-        <path d="m9 18 6-6-6-6"/>
-    </symbol>
-
-</svg>
-
+<div class="toast" id="toast"></div>
 
 <div class="app">
 
-    <!-- HEADER -->
+<header class="header">
 
-    <header class="topbar">
+    <div class="logo">
+        <div class="logo-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 4h5l4 7-4 9H5l4-9-4-7zm9 0h5l-4 7 4 9h-5l-4-9 4-7z"/>
+            </svg>
+        </div>
+        <div class="logo-text">X<span>PLAY</span></div>
+    </div>
 
-        <div class="brand">
-            <div class="brand-logo">X</div>
-            <span>Play<span class="brand-dot">.</span></span>
+    <div class="header-right">
+        <button class="icon-button" onclick="notify('Уведомлений пока нет')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+            </svg>
+        </button>
+    </div>
+
+</header>
+
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+    <div class="eyebrow">CLOUD GAMING PLATFORM</div>
+    <div class="title">Играй без границ.</div>
+    <div class="subtitle">Твои любимые игры. Твоя платформа. Твои правила.</div>
+
+    <div class="hero">
+
+        <div class="hero-label">✦ XPLAY EXPERIENCE</div>
+
+        <h1>ТВОЯ ИГРА.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+
+        <p>Открой новые возможности облачного гейминга.</p>
+
+        <button class="primary-btn" onclick="showPage('catalog')">
+            Выбрать тариф
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </button>
+
+    </div>
+
+    <div class="balance-card">
+
+        <div class="balance-top">
+            <div class="balance-name">ВАШ БАЛАНС</div>
+            <div class="star-icon">★</div>
         </div>
 
-        <button class="header-avatar" onclick="navigate('profile')">
-            <img id="headerAvatar" hidden>
-            <span id="headerLetter">U</span>
+        <div class="balance-value" id="balance">0 <small>★</small></div>
+
+        <div class="balance-bottom">
+            <span>Telegram Stars</span>
+            <button class="add-btn" onclick="notify('Пополнение будет доступно после подключения платежей')">Пополнить +</button>
+        </div>
+
+    </div>
+
+    <div class="section-head">
+        <h2>Популярная игра</h2>
+        <button onclick="showPage('catalog')">Все тарифы →</button>
+    </div>
+
+    <div class="game-card">
+
+        <div class="game-cover">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M6 10h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-2a4 4 0 0 1 4-4z"/>
+                <path d="M8 12v4m-2-2h4m7-1h.01M18 15h.01"/>
+            </svg>
+        </div>
+
+        <div class="game-info">
+            <div class="game-tag">FEATURED</div>
+            <h3>Grand Theft Auto VI</h3>
+            <p>Облачный игровой доступ</p>
+            <button onclick="showPage('catalog')">Подробнее →</button>
+        </div>
+
+    </div>
+
+    <div class="section-head">
+        <h2>Почему XPlay?</h2>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3v18m-8-9h16"/>
+                <circle cx="12" cy="12" r="9"/>
+            </svg>
+            <h4>Просто</h4>
+            <p>Удобный заказ</p>
+        </div>
+
+        <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3l8 4v5c0 5-3 8-8 9-5-1-8-4-8-9V7z"/>
+                <path d="M8 12l3 3 5-6"/>
+            </svg>
+            <h4>Надёжно</h4>
+            <p>Поддержка</p>
+        </div>
+
+        <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3v18m-7-7 7 7 7-7"/>
+            </svg>
+            <h4>Выгодно</h4>
+            <p>Разные тарифы</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATALOG -->
+
+<section class="page" id="catalog">
+
+    <div class="eyebrow">XPLAY STORE</div>
+    <div class="title">Игровой каталог</div>
+    <div class="subtitle">Выбери подходящий пакет игрового времени.</div>
+
+    <div class="section-head">
+        <h2>Grand Theft Auto VI</h2>
+        <span class="game-tag">CLOUD</span>
+    </div>
+
+    <div class="tariff">
+
+        <div class="tariff-top">
+            <div>
+                <h3>STARTER</h3>
+                <div class="tariff-time">1 час игрового времени</div>
+            </div>
+            <div class="tariff-price">149 <small>★</small></div>
+        </div>
+
+        <div class="tariff-bottom">
+            <span>Для знакомства</span>
+            <button class="buy-btn" onclick="buy(149,'1 час')">Купить</button>
+        </div>
+
+    </div>
+
+    <div class="tariff popular">
+
+        <div class="popular-label">ПОПУЛЯРНЫЙ</div>
+
+        <div class="tariff-top">
+            <div>
+                <h3>ADVANCED</h3>
+                <div class="tariff-time">3 часа игрового времени</div>
+            </div>
+            <div class="tariff-price">409 <small>★</small></div>
+        </div>
+
+        <div class="tariff-bottom">
+            <span>Выгодный выбор</span>
+            <button class="buy-btn" onclick="buy(409,'3 часа')">Купить</button>
+        </div>
+
+    </div>
+
+    <div class="tariff">
+
+        <div class="tariff-top">
+            <div>
+                <h3>ULTIMATE</h3>
+                <div class="tariff-time">5 часов игрового времени</div>
+            </div>
+            <div class="tariff-price">649 <small>★</small></div>
+        </div>
+
+        <div class="tariff-bottom">
+            <span>Максимум времени</span>
+            <button class="buy-btn" onclick="buy(649,'5 часов')">Купить</button>
+        </div>
+
+    </div>
+
+    <div class="section-head">
+        <h2>Информация</h2>
+    </div>
+
+    <div class="balance-card">
+        <div class="eyebrow">IMPORTANT</div>
+        <h3 style="font-size:14px;margin-top:10px">Облачный гейминг</h3>
+        <p class="subtitle">Игровой доступ предоставляется на условиях выбранного тарифа. Подробности подключения уточняются перед покупкой.</p>
+    </div>
+
+</section>
+
+
+<!-- VIP -->
+
+<section class="page" id="vip">
+
+    <div class="eyebrow">EXCLUSIVE MEMBERSHIP</div>
+    <div class="title">XPlay VIP Club</div>
+    <div class="subtitle">Больше привилегий. Больше возможностей.</div>
+
+    <div class="vip-banner">
+
+        <div class="vip-crown">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M3 8l5 4 4-8 4 8 5-4-2 12H5z"/>
+                <path d="M5 17h14"/>
+            </svg>
+        </div>
+
+        <h2>VIP EXPERIENCE</h2>
+        <p>Открой эксклюзивные уровни XPlay и получай дополнительные преимущества.</p>
+
+        <button class="primary-btn" onclick="notify('VIP-система скоро станет доступна')">
+            Узнать о VIP →
         </button>
 
-    </header>
-
-
-    <main>
-
-        <!-- HOME -->
-
-        <section class="page active" id="home">
-
-            <div class="welcome">
-                <div>
-                    <p class="eyebrow">ВАШ ЦИФРОВОЙ ПРОСТРАНСТВО</p>
-                    <h1>Главная</h1>
-                </div>
-
-                <div class="online-badge">
-                    <span></span> ONLINE
-                </div>
-            </div>
-
-
-            <!-- BALANCE -->
-
-            <div class="balance-card">
-
-                <div class="balance-decoration"></div>
-
-                <div class="balance-header">
-                    <span>ОБЩИЙ БАЛАНС</span>
-
-                    <div class="stars-label">
-                        <span class="star-symbol">★</span>
-                        STARS
-                    </div>
-                </div>
-
-                <div class="balance-main">
-                    <strong id="balance">0</strong>
-                    <span>⭐</span>
-                </div>
-
-                <div class="balance-footer">
-                    <span>Ваш баланс XPlay</span>
-                    <span class="balance-tag">Активный счёт</span>
-                </div>
-
-                <div class="balance-actions">
-                    <button onclick="showToast('Пополнение будет подключено')">
-                        <svg><use href="#plus"/></svg>
-                        Пополнить
-                    </button>
-
-                    <button onclick="navigate('history')">
-                        <svg><use href="#history"/></svg>
-                        История
-                    </button>
-                </div>
-
-            </div>
-
-
-            <!-- QUICK MENU -->
-
-            <div class="quick-menu">
-
-                <button onclick="navigate('store')">
-                    <div class="quick-icon blue">
-                        <svg><use href="#store"/></svg>
-                    </div>
-                    <span>Магазин</span>
-                </button>
-
-                <button onclick="navigate('vip')">
-                    <div class="quick-icon gold">
-                        <svg><use href="#crown"/></svg>
-                    </div>
-                    <span>VIP-клуб</span>
-                </button>
-
-                <button onclick="showToast('Раздел бонусов скоро появится')">
-                    <div class="quick-icon purple">
-                        <svg><use href="#gift"/></svg>
-                    </div>
-                    <span>Бонусы</span>
-                </button>
-
-                <button onclick="showToast('Поддержка скоро будет подключена')">
-                    <div class="quick-icon gray">
-                        <svg><use href="#headphones"/></svg>
-                    </div>
-                    <span>Помощь</span>
-                </button>
-
-            </div>
-
-
-            <!-- VIP BANNER -->
-
-            <div class="section-title">
-                <h2>Привилегии</h2>
-                <button onclick="navigate('vip')">Все уровни <svg><use href="#arrow"/></svg></button>
-            </div>
-
-            <div class="vip-banner" onclick="navigate('vip')">
-
-                <div class="vip-content">
-                    <div class="vip-label">
-                        <svg><use href="#crown"/></svg>
-                        XPLAY VIP CLUB
-                    </div>
-
-                    <h2>Больше возможностей.<br>Больше привилегий.</h2>
-
-                    <p>Открой эксклюзивные преимущества XPlay.</p>
-
-                    <button>
-                        Узнать больше
-                        <svg><use href="#arrow"/></svg>
-                    </button>
-                </div>
-
-                <div class="vip-emblem">
-                    <svg><use href="#crown"/></svg>
-                </div>
-
-            </div>
-
-
-            <!-- POPULAR -->
-
-            <div class="section-title">
-                <h2>Популярные товары</h2>
-                <button onclick="navigate('store')">Каталог <svg><use href="#arrow"/></svg></button>
-            </div>
-
-
-            <div class="featured-products">
-
-                <div class="featured-card" onclick="navigate('store')">
-                    <div class="featured-icon stars-product">★</div>
-                    <div>
-                        <span class="product-category">TELEGRAM</span>
-                        <h3>Telegram Stars</h3>
-                        <p>Цифровые звёзды</p>
-                    </div>
-                    <svg class="product-chevron"><use href="#chevron"/></svg>
-                </div>
-
-                <div class="featured-card" onclick="navigate('store')">
-                    <div class="featured-icon digital-product">◈</div>
-                    <div>
-                        <span class="product-category">DIGITAL</span>
-                        <h3>Цифровые товары</h3>
-                        <p>Каталог предложений</p>
-                    </div>
-                    <svg class="product-chevron"><use href="#chevron"/></svg>
-                </div>
-
-            </div>
-
-
-            <div class="section-title">
-                <h2>Последняя активность</h2>
-                <button onclick="navigate('history')">Все <svg><use href="#arrow"/></svg></button>
-            </div>
-
-            <div class="empty-box">
-                <div class="empty-icon">
-                    <svg><use href="#history"/></svg>
-                </div>
-                <h3>Здесь пока пусто</h3>
-                <p>История ваших операций появится здесь.</p>
-            </div>
-
-        </section>
-
-
-        <!-- STORE -->
-
-        <section class="page" id="store">
-
-            <div class="page-heading">
-                <p class="eyebrow">XPLAY MARKETPLACE</p>
-                <h1>Магазин</h1>
-                <p>Всё необходимое в одном месте.</p>
-            </div>
-
-            <div class="search-box">
-                <svg><use href="#search"/></svg>
-                <input id="productSearch" placeholder="Поиск товаров...">
-            </div>
-
-            <div class="category-tabs">
-                <button class="category active" data-category="all">Все</button>
-                <button class="category" data-category="stars">Stars</button>
-                <button class="category" data-category="digital">Digital</button>
-            </div>
-
-            <div class="store-grid">
-
-                <div class="store-card" data-type="stars">
-                    <div class="store-card-top">
-                        <div class="store-icon stars-product">★</div>
-                        <span class="new-label">POPULAR</span>
-                    </div>
-
-                    <div class="store-card-info">
-                        <h3>Telegram Stars</h3>
-                        <p>Пополнение звёзд Telegram.</p>
-                    </div>
-
-                    <button onclick="showToast('Каталог Stars скоро будет подключён')">
-                        Перейти <svg><use href="#arrow"/></svg>
-                    </button>
-                </div>
-
-
-                <div class="store-card" data-type="digital">
-                    <div class="store-card-top">
-                        <div class="store-icon digital-product">◈</div>
-                        <span class="new-label blue-label">DIGITAL</span>
-                    </div>
-
-                    <div class="store-card-info">
-                        <h3>Digital товары</h3>
-                        <p>Цифровые предложения XPlay.</p>
-                    </div>
-
-                    <button onclick="showToast('Каталог скоро будет подключён')">
-                        Перейти <svg><use href="#arrow"/></svg>
-                    </button>
-                </div>
-
-            </div>
-
-            <div class="store-note">
-                <svg><use href="#shield"/></svg>
-                <span>Покупки будут доступны после подключения платёжной системы.</span>
-            </div>
-
-        </section>
-
-
-        <!-- VIP -->
-
-        <section class="page" id="vip">
-
-            <div class="page-heading">
-                <p class="eyebrow">EXCLUSIVE MEMBERSHIP</p>
-                <h1>VIP Club</h1>
-                <p>Особый статус. Особые возможности.</p>
-            </div>
-
-            <div class="vip-main-card">
-
-                <div class="vip-main-top">
-                    <span>XPLAY MEMBERSHIP</span>
-                    <svg><use href="#crown"/></svg>
-                </div>
-
-                <div class="vip-main-center">
-                    <span>YOUR STATUS</span>
-                    <h2>MEMBER</h2>
-                    <p>Добро пожаловать в XPlay</p>
-                </div>
-
-                <div class="vip-main-bottom">
-                    <span>VIP PROGRAM</span>
-                    <span>2026</span>
-                </div>
-
-            </div>
-
-            <div class="section-title">
-                <h2>Уровни клуба</h2>
-            </div>
-
-            <div class="vip-levels">
-
-                <div class="level-card level-1">
-                    <div class="level-icon">Ⅰ</div>
-                    <div class="level-info">
-                        <h3>VIP Bronze</h3>
-                        <p>Начальный уровень</p>
-                    </div>
-                    <span class="level-status">01</span>
-                </div>
-
-                <div class="level-card level-2">
-                    <div class="level-icon">Ⅱ</div>
-                    <div class="level-info">
-                        <h3>VIP Silver</h3>
-                        <p>Расширенные возможности</p>
-                    </div>
-                    <span class="level-status">02</span>
-                </div>
-
-                <div class="level-card level-3">
-                    <div class="level-icon">Ⅲ</div>
-                    <div class="level-info">
-                        <h3>VIP Gold</h3>
-                        <p>Особые привилегии</p>
-                    </div>
-                    <span class="level-status">03</span>
-                </div>
-
-                <div class="level-card level-4">
-                    <div class="level-icon">Ⅳ</div>
-                    <div class="level-info">
-                        <h3>VIP Platinum</h3>
-                        <p>Премиальный статус</p>
-                    </div>
-                    <span class="level-status">04</span>
-                </div>
-
-                <div class="level-card level-5">
-                    <div class="level-icon">Ⅴ</div>
-                    <div class="level-info">
-                        <h3>VIP Diamond</h3>
-                        <p>Высший уровень клуба</p>
-                    </div>
-                    <span class="level-status">05</span>
-                </div>
-
-            </div>
-
-            <div class="vip-information">
-                <svg><use href="#shield"/></svg>
-                <div>
-                    <h3>Система привилегий</h3>
-                    <p>Условия получения статусов, бонусы и преимущества будут настроены отдельно.</p>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- HISTORY -->
-
-        <section class="page" id="history">
-
-            <div class="page-heading">
-                <p class="eyebrow">ACCOUNT ACTIVITY</p>
-                <h1>История</h1>
-                <p>Все операции вашего аккаунта.</p>
-            </div>
-
-            <div class="history-filters">
-                <button class="active">Все</button>
-                <button>Пополнения</button>
-                <button>Покупки</button>
-            </div>
-
-            <div class="empty-box history-empty">
-                <div class="empty-icon">
-                    <svg><use href="#history"/></svg>
-                </div>
-                <h3>Нет операций</h3>
-                <p>Здесь будут отображаться ваши покупки и пополнения.</p>
-            </div>
-
-        </section>
-
-
-        <!-- PROFILE -->
-
-        <section class="page" id="profile">
-
-            <div class="page-heading">
-                <p class="eyebrow">PERSONAL ACCOUNT</p>
-                <h1>Профиль</h1>
-            </div>
-
-            <div class="profile-main">
-
-                <div class="profile-avatar">
-                    <img id="profilePhoto" hidden>
-                    <span id="profileLetter">U</span>
-                </div>
-
-                <h2 id="profileName">Пользователь</h2>
-                <p id="profileUsername">@username</p>
-
-                <div class="profile-badge">
-                    <svg><use href="#shield"/></svg>
-                    XPLAY MEMBER
-                </div>
-
-            </div>
-
-
-            <div class="profile-info-card">
-
-                <div class="profile-info-row">
-                    <span>Telegram ID</span>
-                    <strong id="telegramId">Не определён</strong>
-                </div>
-
-                <div class="profile-info-row">
-                    <span>Баланс</span>
-                    <strong>0 ⭐</strong>
-                </div>
-
-                <div class="profile-info-row">
-                    <span>Статус</span>
-                    <strong>Member</strong>
-                </div>
-
-            </div>
-
-
-            <div class="section-title">
-                <h2>Настройки</h2>
-            </div>
-
-            <div class="profile-menu">
-
-                <button onclick="showToast('Поддержка скоро будет подключена')">
-                    <div class="menu-icon">
-                        <svg><use href="#headphones"/></svg>
-                    </div>
-                    <div class="menu-text">
-                        <strong>Поддержка</strong>
-                        <span>Связаться с нами</span>
-                    </div>
-                    <svg class="menu-arrow"><use href="#chevron"/></svg>
-                </button>
-
-                <button onclick="showToast('Настройки скоро появятся')">
-                    <div class="menu-icon">
-                        <svg><use href="#settings"/></svg>
-                    </div>
-                    <div class="menu-text">
-                        <strong>Настройки</strong>
-                        <span>Параметры приложения</span>
-                    </div>
-                    <svg class="menu-arrow"><use href="#chevron"/></svg>
-                </button>
-
-                <button onclick="showToast('XPlay v2.0')">
-                    <div class="menu-icon">
-                        <svg><use href="#shield"/></svg>
-                    </div>
-                    <div class="menu-text">
-                        <strong>О приложении</strong>
-                        <span>Информация о XPlay</span>
-                    </div>
-                    <svg class="menu-arrow"><use href="#chevron"/></svg>
-                </button>
-
-            </div>
-
-            <div class="version">XPLAY MINI APP · VERSION 2.0</div>
-
-        </section>
-
-    </main>
-
-
-    <!-- BOTTOM NAVIGATION -->
-
-    <nav class="bottom-nav">
-
-        <button class="nav-item active" data-page="home" onclick="navigate('home')">
-            <svg><use href="#home"/></svg>
-            <span>Главная</span>
-        </button>
-
-        <button class="nav-item" data-page="store" onclick="navigate('store')">
-            <svg><use href="#store"/></svg>
-            <span>Магазин</span>
-        </button>
-
-        <button class="nav-item" data-page="vip" onclick="navigate('vip')">
-            <svg><use href="#crown"/></svg>
-            <span>VIP</span>
-        </button>
-
-        <button class="nav-item" data-page="history" onclick="navigate('history')">
-            <svg><use href="#history"/></svg>
-            <span>История</span>
-        </button>
-
-        <button class="nav-item" data-page="profile" onclick="navigate('profile')">
-            <svg><use href="#user"/></svg>
-            <span>Профиль</span>
-        </button>
-
-    </nav>
+    </div>
+
+    <div class="section-head">
+        <h2>Уровни клуба</h2>
+<span class="eyebrow">4 LEVELS</span>
+</div>
+
+<div class="vip-levels">
+
+    <div class="vip-level">
+        <div class="level-icon">🥉</div>
+        <div class="level-info">
+            <h3>BRONZE</h3>
+            <p>Начальный уровень</p>
+        </div>
+        <div class="level-status">LEVEL 01</div>
+    </div>
+
+    <div class="vip-level">
+        <div class="level-icon">🥈</div>
+        <div class="level-info">
+            <h3>SILVER</h3>
+            <p>Дополнительные бонусы</p>
+        </div>
+        <div class="level-status">LEVEL 02</div>
+    </div>
+
+    <div class="vip-level">
+        <div class="level-icon">🥇</div>
+        <div class="level-info">
+            <h3>GOLD</h3>
+            <p>Особые привилегии</p>
+        </div>
+        <div class="level-status">LEVEL 03</div>
+    </div>
+
+    <div class="vip-level">
+        <div class="level-icon">💎</div>
+        <div class="level-info">
+            <h3>PLATINUM</h3>
+            <p>Максимальный статус</p>
+        </div>
+        <div class="level-status">LEVEL 04</div>
+    </div>
 
 </div>
 
+<div class="progress-box">
+    <div class="progress-top">
+        <span>Твой VIP-прогресс</span>
+        <span>0%</span>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill"></div>
+    </div>
+    <p class="subtitle">Покупки и правила начисления баллов будут подключены к VIP-системе.</p>
+</div>
 
-<div class="toast" id="toast"></div>
+</section>
 
-<script src="script.js"></script>
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+
+    <div class="eyebrow">PERSONAL ACCOUNT</div>
+    <div class="title">Мой профиль</div>
+
+    <div class="profile-card">
+        <div class="avatar" id="avatar">X</div>
+        <h2 id="username">Игрок XPlay</h2>
+        <p id="user-id">Telegram ID: не определён</p>
+
+        <div class="profile-stats">
+            <div class="stat">
+                <strong id="profile-balance">0 ★</strong>
+                <span>Баланс</span>
+            </div>
+            <div class="stat">
+                <strong>BRONZE</strong>
+                <span>VIP-статус</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <h2>Аккаунт</h2>
+    </div>
+
+    <div class="menu-list">
+
+        <button class="menu-item" onclick="notify('История покупок пока пуста')">
+            <span>История заказов</span>
+            <span class="arrow">›</span>
+        </button>
+
+        <button class="menu-item" onclick="notify('Поддержка будет подключена')">
+            <span>Поддержка</span>
+            <span class="arrow">›</span>
+        </button>
+
+        <button class="menu-item" onclick="showPage('vip')">
+            <span>VIP-клуб</span>
+            <span class="arrow">›</span>
+        </button>
+
+        <button class="menu-item" onclick="notify('XPlay v2.0')">
+            <span>О приложении</span>
+            <span class="arrow">›</span>
+        </button>
+
+    </div>
+</section>
+
+<nav class="bottom-nav">
+
+    <button class="nav-item active" data-page="home" onclick="showPage('home')">
+        <span>Главная</span>
+    </button>
+
+    <button class="nav-item" data-page="catalog" onclick="showPage('catalog')">
+        <span>Каталог</span>
+    </button>
+
+    <button class="nav-item" data-page="vip" onclick="showPage('vip')">
+        <span>VIP</span>
+    </button>
+
+    <button class="nav-item" data-page="profile" onclick="showPage('profile')">
+        <span>Профиль</span>
+    </button>
+
+</nav>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+
+    if (user) {
+        const name = user.first_name || "Игрок";
+
+        document.getElementById("username").textContent =
+            user.username ? "@" + user.username : name;
+
+        document.getElementById("user-id").textContent =
+            "Telegram ID: " + user.id;
+
+        document.getElementById("avatar").textContent =
+            name.charAt(0).toUpperCase();
+    }
+}
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(el =>
+        el.classList.remove("active")
+    );
+
+    document.querySelectorAll(".nav-item").forEach(el =>
+        el.classList.remove("active")
+    );
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelector(`[data-page="${page}"]`)
+        .classList.add("active");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+let toastTimer;
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    },2500);
+}
+
+function buy(price, tariff) {
+    if (tg && tg.showConfirm) {
+        tg.showConfirm(
+            `Оформить тариф ${tariff} за ${price} Stars?`,
+            (confirmed) => {
+                if (confirmed) {
+                    notify("Платёжная система ещё не подключена");
+                }
+            }
+        );
+    } else {
+        notify("Платёжная система ещё не подключена");
+    }
+}
+
+let balance = 0;
+
+function updateBalance() {
+    document.getElementById("balance").innerHTML =
+        balance + ' <small>★</small>';
+
+    document.getElementById("profile-balance").textContent =
+        balance + ' ★';
+}
+
+updateBalance();
+</script>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 </body>
 </html>
