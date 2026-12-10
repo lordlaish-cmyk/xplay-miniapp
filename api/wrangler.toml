@@ -7,4 +7,4 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "cashup-db"
-database_id = "ВСТАВЬ_DATABASE_ID"
+database_id = "7a266305-652f-4219-afb1-19a728d65e0b"
