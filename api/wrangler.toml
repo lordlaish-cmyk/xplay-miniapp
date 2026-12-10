@@ -1,0 +1,10 @@
+name = "cashup-api"
+main = "worker.js"
+compatibility_date = "2026-12-10"
+
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cashup-db"
+database_id = "ВСТАВЬ_DATABASE_ID"
