@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111522">
+<title>CashUP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#101522;--panel:#1a2233;--panel2:#222d42;--line:#2c3950;--blue:#579cff;--violet:#8b7cff;--green:#47d69a;--text:#f4f7ff;--muted:#91a0b7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26365b 0,transparent 55%),var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:20px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 22px}.brand{font-weight:900;font-size:23px;letter-spacing:-1px}.brand i{font-style:normal;color:var(--blue)}.avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(140deg,#678cff,#936dff);display:grid;place-items:center;font-weight:800}
+.hero{background:linear-gradient(135deg,#273c66,#29305b 55%,#44326d);border:1px solid #53618c;border-radius:25px;padding:20px;box-shadow:0 18px 50px #0004;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-65px;top:-75px;background:#8ab8ff22;filter:blur(4px)}.eyebrow{font-size:12px;color:#c0cbea;letter-spacing:1px;text-transform:uppercase}.levelrow{display:flex;align-items:end;justify-content:space-between;margin:9px 0 14px}.level{font-size:38px;font-weight:900;letter-spacing:-2px}.level small{font-size:15px;color:#d0d8ef;letter-spacing:0}.xp{font-size:13px;color:#d0d8ef}.bar{height:9px;background:#111a36;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#61b4ff,#a68cff);border-radius:20px;transition:width .3s}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 13px}.sectionhead h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:14px;min-height:128px}.gifticon{height:57px;width:57px;border-radius:17px;display:grid;place-items:center;font-size:29px;background:linear-gradient(145deg,#394c7c,#34345e);margin-bottom:10px}.giftname{font-weight:750}.giftmeta{font-size:12px;color:var(--muted);margin-top:4px}.task{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:9px}.taskicon{width:40px;height:40px;border-radius:13px;background:#2c3c5a;display:grid;place-items:center;font-size:19px}.taskbody{flex:1}.tasktitle{font-weight:700;font-size:14px}.tasksub{font-size:12px;color:var(--muted);margin-top:3px}.claim{border:0;border-radius:12px;background:var(--blue);color:#071326;font-weight:800;padding:10px 12px}.claim:disabled{background:#33425b;color:#8492aa}.bottom{position:fixed;bottom:0;left:0;right:0;background:#111827ee;backdrop-filter:blur(16px);border-top:1px solid #2a354a;padding:10px max(16px,calc((100vw - 500px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}.bottom button{background:none;border:0;color:var(--muted);font-size:12px;padding:6px 15px}.bottom button.active{color:#8ebcff}.bottom b{display:block;font-size:19px;margin-bottom:3px}.notice{font-size:12px;color:var(--muted);text-align:center;margin:20px 10px 0}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#263650;border:1px solid #52698e;padding:11px 16px;border-radius:13px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:10}.toast.show{opacity:1}.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:25px;background:var(--panel);border-radius:16px}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="brand">Cash<i>UP</i></div><div class="avatar" id="avatar">CU</div></header>
+ <section class="hero">
+  <div class="eyebrow">Твой профиль</div>
+  <div class="levelrow"><div class="level">Ур. <span id="level">1</span></div><div class="xp"><span id="xp">0</span> / <span id="next">100</span> XP</div></div>
+  <div class="bar"><span id="progress"></span></div>
+  <div style="display:flex;justify-content:space-between;margin-top:13px;font-size:12px;color:#d0d8ef"><span id="username">Участник CashUP</span><span id="giftcount">0 подарков</span></div>
+ </section>
+ <div id="view-home">
+  <div class="sectionhead"><h2>Коллекция</h2><span class="muted" id="collection-count">0 предметов</span></div>
+  <div class="grid" id="collection"></div>
+  <div class="sectionhead"><h2>Задания</h2><span class="muted">Опыт профиля</span></div>
+  <div id="tasks"></div>
+ </div>
+ <div id="view-gifts" hidden>
+  <div class="sectionhead"><h2>Каталог подарков</h2><span class="muted">Коллекция</span></div>
+  <div class="grid" id="catalog"></div>
+ </div>
+ <div id="view-profile" hidden>
+  <div class="sectionhead"><h2>Профиль</h2></div>
+  <div class="card"><div class="eyebrow">Аккаунт Telegram</div><div class="giftname" id="profile-name" style="font-size:19px;margin-top:8px">Участник CashUP</div><div class="giftmeta" id="profile-id">Данные профиля загружаются из Telegram</div></div>
+  <p class="notice">CashUP сохраняет только профиль, коллекцию, опыт и прогресс заданий. Платежи, ставки и денежные балансы здесь не используются.</p>
+  <div class="sectionhead"><h2>Синхронизация</h2><span class="muted" id="sync-status">Проверка…</span></div>
+  <div class="card"><div class="giftname">Облачное сохранение</div><div class="giftmeta">Прогресс привязывается к вашему Telegram ID.</div></div>
+ </div>
+</div>
+<nav class="bottom">
+ <button class="active" data-view="home"><b>⌂</b>Главная</button>
+ <button data-view="gifts"><b>◇</b>Подарки</button>
+ <button data-view="profile"><b>◉</b>Профиль</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+'use strict';
+const API='https://cashup-api.lordlaish.workers.dev';
+const tg=window.Telegram?.WebApp;
+tg?.ready();tg?.expand();
+const $=id=>document.getElementById(id);
+const catalog=[
+ {id:'rose',name:'Роза',icon:'🌹',rarity:'Обычный'},
+ {id:'cake',name:'Тортик',icon:'🎂',rarity:'Обычный'},
+ {id:'bear',name:'Медведь',icon:'🧸',rarity:'Редкий'},
+ {id:'heart',name:'Сердце',icon:'💝',rarity:'Редкий'},
+ {id:'ring',name:'Кольцо',icon:'💍',rarity:'Эпический'},
+ {id:'rocket',name:'Ракета',icon:'🚀',rarity:'Эпический'}
+];
+const taskDefs=[
+ {id:'visit',title:'Заглянуть в CashUP',sub:'Открой приложение сегодня',xp:20,icon:'✦'},
+ {id:'catalog',title:'Изучить каталог',sub:'Посмотри доступные подарки',xp:30,icon:'◇'},
+ {id:'collect',title:'Начать коллекцию',sub:'Добавь первый предмет',xp:50,icon:'🎁'}
+];
+let state={xp:0,level:1,stats:{},inventory:[],claimed:[],freeShakes:0,pass:{},daily:{},settings:{},savedAt:0};
+let syncReady=false,saving=false,lastSent='';
+const fp=x=>JSON.stringify({...x,savedAt:0});
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function render(){
+ const xp=Number(state.xp)||0,level=Math.max(1,Number(state.level)||1),goal=level*100;
+ $('xp').textContent=xp%100;$('next').textContent=100;$('level').textContent=level;$('progress').style.width=(xp%100)+'%';
+ $('giftcount').textContent=state.inventory.length+' подарков';$('collection-count').textContent=state.inventory.length+' предметов';
+ $('collection').innerHTML=state.inventory.length?state.inventory.map(id=>{const g=catalog.find(x=>x.id===id);return g?`<div class="card"><div class="gifticon">${g.icon}</div><div class="giftname">${g.name}</div><div class="giftmeta">${g.rarity}</div></div>`:''}).join(''):'<div class="empty">Коллекция пока пуста.<br>Загляни в каталог подарков.</div>';
+ $('catalog').innerHTML=catalog.map(g=>`<div class="card"><div class="gifticon">${g.icon}</div><div class="giftname">${g.name}</div><div class="giftmeta">${g.rarity}</div><button class="claim" style="margin-top:12px;width:100%" data-gift="${g.id}" ${state.inventory.includes(g.id)?'disabled':''}>${state.inventory.includes(g.id)?'В коллекции':'Добавить'}</button></div>`).join('');
+ $('tasks').innerHTML=taskDefs.map(t=>{const done=state.claimed.includes(t.id);return `<div class="task"><div class="taskicon">${t.icon}</div><div class="taskbody"><div class="tasktitle">${t.title}</div><div class="tasksub">${t.sub} · +${t.xp} XP</div></div><button class="claim" data-task="${t.id}" ${done?'disabled':''}>${done?'Готово':'Забрать'}</button></div>`}).join('');
+}
+function addXP(n){state.xp=Math.max(0,(Number(state.xp)||0)+n);state.level=Math.floor(state.xp/100)+1;render();saveLocal();push();}
+function saveLocal(){state.savedAt=Date.now();try{localStorage.setItem('cashup_profile_v1',JSON.stringify(state))}catch(e){}}
+function loadLocal(){try{const x=JSON.parse(localStorage.getItem('cashup_profile_v1')||'null');if(x)state={...state,...x}}catch(e){}}
+async function request(path,opts={}){
+ if(!tg?.initData)throw new Error('Открой приложение через Telegram');
+ const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json','X-Telegram-Init-Data':tg.initData,...(opts.headers||{})}});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;
+}
+async function sync(){
+ if(!tg?.initData){$('sync-status').textContent='Открой через Telegram';return}
+ try{
+  const remote=await request('/api/state');const cloud=remote.state;
+  if(cloud&&Number(cloud.savedAt)>Number(state.savedAt||0)){state={...state,...cloud};saveLocal()}
+  else await request('/api/state',{method:'PUT',body:JSON.stringify({state})});
+  syncReady=true;lastSent=fp(state);$('sync-status').textContent='Подключено';render();
+ }catch(e){$('sync-status').textContent='Нет связи';console.warn(e)}
+}
+async function push(){
+ if(!syncReady||saving)return;const sig=fp(state);if(sig===lastSent)return;saving=true;
+ try{state.savedAt=Date.now();await request('/api/state',{method:'PUT',body:JSON.stringify({state})});lastSent=fp(state);$('sync-status').textContent='Сохранено'}
+ catch(e){$('sync-status').textContent='Ожидает связи';console.warn(e)}finally{saving=false}
+}
+$('catalog').addEventListener('click',e=>{const b=e.target.closest('[data-gift]');if(!b)return;const id=b.dataset.gift;if(state.inventory.includes(id))return;state.inventory.push(id);state.stats.collect=(state.stats.collect||0)+1;addXP(10);toast('Подарок добавлен в коллекцию')});
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;const t=taskDefs.find(x=>x.id===b.dataset.task);if(!t||state.claimed.includes(t.id))return;if(t.id==='catalog')state.daily.catalogViewed=true;if(t.id==='collect'&&!state.inventory.length){toast('Сначала добавь подарок');return}state.claimed.push(t.id);addXP(t.xp);toast('Получено '+t.xp+' XP')});
+document.querySelector('.bottom').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;document.querySelectorAll('.bottom button').forEach(x=>x.classList.toggle('active',x===b));['home','gifts','profile'].forEach(v=>$('view-'+v).hidden=v!==b.dataset.view)});
+const u=tg?.initDataUnsafe?.user;if(u){const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Участник CashUP';$('username').textContent=name;$('profile-name').textContent=name;$('profile-id').textContent='Telegram ID: '+u.id;$('avatar').textContent=(u.first_name||'C').slice(0,1).toUpperCase()}
+loadLocal();render();if(!state.claimed.includes('visit')){state.claimed.push('visit');addXP(20)}
+sync();setInterval(push,4000);addEventListener('pagehide',push);
+})();
+</script>
+</body>
+</html>
