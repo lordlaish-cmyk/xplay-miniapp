@@ -1718,6 +1718,38 @@ plHist();plNewRound();requestAnimationFrame(plTick);
 load();renderDG();renderPass();upd();
 $('plSnd').classList.toggle('on',!!CFG.snd);
 addEventListener('visibilitychange',save);addEventListener('pagehide',save);setInterval(save,3000);
+/* CASHUP API — Telegram profile sync */
+(async function () {
+  try {
+    if (!TG || !TG.initData) return;
+
+    const response = await fetch(
+      'https://cashup-api.lordlaish.workers.dev/api/me',
+      {
+        method: 'GET',
+        headers: {
+          'X-Telegram-Init-Data': TG.initData
+        },
+        cache: 'no-store'
+      }
+    );
+
+    if (!response.ok) {
+      console.warn('CashUP API:', response.status);
+      return;
+    }
+
+    const result = await response.json();
+
+    if (result.success && result.user) {
+      window.CASHUP_API_CONNECTED = true;
+      window.CASHUP_API_USER = result.user;
+      console.log('CashUP profile connected');
+    }
+  } catch (error) {
+    console.warn('CashUP API unavailable:', error);
+  }
+})();
 </script>
 </body>
 </html>
